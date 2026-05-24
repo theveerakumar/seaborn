@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import Slider from './Slider'
+import TooltipLabel from './TooltipLabel'
 
 const regions = {
   mumbai: { label: 'Mumbai', rent: 50000, price: 15000000 },
@@ -62,27 +64,27 @@ export default function RentalYield() {
             ))}
           </select>
         </label>
-        <label>Property Price (₹)
-          <input type="range" min="500000" max="50000000" step="100000" value={price} onChange={e => setPrice(+e.target.value)} />
-          <span className="value">₹{format(price)}</span>
-        </label>
-        <label>Monthly Rent (₹)
-          <input type="range" min="5000" max="500000" step="1000" value={rent} onChange={e => setRent(+e.target.value)} />
-          <span className="value">₹{format(rent)}</span>
-        </label>
-        <label>Annual Expenses (% of property value)
-          <input type="range" min="1" max="30" step="0.5" value={expenses} onChange={e => setExpenses(+e.target.value)} />
-          <span className="value">{expenses}%</span>
-        </label>
+        <Slider label="Property Price (₹)" min={500000} max={50000000} step={100000} value={price} onChange={setPrice} formatValue={format} prefix="₹"
+          ticks={[{ value: 500000, label: '5L' }, { value: 5000000, label: '50L' }, { value: 10000000, label: '1Cr' }, { value: 30000000, label: '3Cr' }]}
+          presets={[{ label: '₹10L', value: 1000000 }, { label: '₹25L', value: 2500000 }, { label: '₹50L', value: 5000000 }, { label: '₹1Cr', value: 10000000 }, { label: '₹2Cr', value: 20000000 }]}
+        />
+        <Slider label="Monthly Rent (₹)" min={5000} max={500000} step={1000} value={rent} onChange={setRent} formatValue={format} prefix="₹"
+          ticks={[{ value: 5000, label: '5K' }, { value: 50000, label: '50K' }, { value: 100000, label: '1L' }, { value: 300000, label: '3L' }]}
+          presets={[{ label: '₹10K', value: 10000 }, { label: '₹25K', value: 25000 }, { label: '₹50K', value: 50000 }, { label: '₹1L', value: 100000 }, { label: '₹2L', value: 200000 }]}
+        />
+        <Slider label="Annual Expenses (% of property value)" min={1} max={30} step={0.5} value={expenses} onChange={setExpenses} formatValue={v => String(v)} suffix="%"
+          ticks={[{ value: 5, label: '5%' }, { value: 10, label: '10%' }, { value: 15, label: '15%' }, { value: 20, label: '20%' }, { value: 30, label: '30%' }]}
+          presets={[{ label: '5%', value: 5 }, { label: '10%', value: 10 }, { label: '15%', value: 15 }, { label: '20%', value: 20 }, { label: '30%', value: 30 }]}
+        />
       </div>
       <div className="results">
-        <div className="result-card"><span className="label">Gross Rental Yield</span><span className="value">{grossYield}%</span></div>
-        <div className="result-card"><span className="label">Net Rental Yield</span><span className="value">{netYield}%</span></div>
-        <div className="result-card"><span className="label">Annual Rent</span><span className="value">₹{format(annualRent)}</span></div>
-        <div className="result-card"><span className="label">Annual Expenses</span><span className="value">₹{format(annualExpenses)}</span></div>
-        <div className="result-card"><span className="label">Monthly Cash Flow</span><span className="value">₹{format(monthlyCashflow)}</span></div>
+        <div className="result-card"><TooltipLabel label="Gross Rental Yield" tip="Annual rent as a percentage of property price, before deducting expenses." /><span className="value">{grossYield}%</span></div>
+        <div className="result-card"><TooltipLabel label="Net Rental Yield" tip="Annual rent minus expenses, as a percentage of property price." /><span className="value">{netYield}%</span></div>
+        <div className="result-card"><TooltipLabel label="Annual Rent" tip="Total rent collected in a year before expenses." /><span className="value">₹{format(annualRent)}</span></div>
+        <div className="result-card"><TooltipLabel label="Annual Expenses" tip="Yearly costs including maintenance, property tax, insurance, and repairs." /><span className="value">₹{format(annualExpenses)}</span></div>
+        <div className="result-card"><TooltipLabel label="Monthly Cash Flow" tip="Net monthly income from the property after expenses." /><span className="value">₹{format(monthlyCashflow)}</span></div>
         <div className="result-card verdict" style={{ borderColor: verdict.color }}>
-          <span className="label">Verdict</span>
+          <TooltipLabel label="Verdict" tip="An assessment of whether the property is overvalued or undervalued based on rental yield." />
           <span className="value" style={{ color: verdict.color }}>{verdict.msg}</span>
         </div>
       </div>

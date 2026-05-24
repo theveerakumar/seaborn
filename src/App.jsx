@@ -2,12 +2,14 @@ import { useState } from 'react'
 import RentalYield from './components/RentalYield'
 import EmiCalculator from './components/EmiCalculator'
 import Affordability from './components/Affordability'
+import SwpCalculator from './components/SwpCalculator'
 import './App.css'
 
 const tabs = [
   { id: 'rental', label: 'Rental Yield', component: RentalYield },
   { id: 'emi', label: 'EMI Calculator', component: EmiCalculator },
   { id: 'afford', label: 'Affordability', component: Affordability },
+  { id: 'swp', label: 'SWP Calculator', component: SwpCalculator },
 ]
 
 function App() {
@@ -21,9 +23,9 @@ function App() {
         <h1>Seaborn</h1>
         <p className="tagline">Smart Financial Calculators</p>
       </header>
-      <nav className="tabs">
+      <nav className="tabs" role="tablist" aria-label="Calculator tabs">
         {tabs.map(tab => (
-          <button key={tab.id} className={`tab ${activeTab === tab.id ? 'active' : ''}`} onClick={() => setActiveTab(tab.id)}>
+          <button key={tab.id} role="tab" aria-selected={activeTab === tab.id} className={`tab ${activeTab === tab.id ? 'active' : ''}`} onClick={() => setActiveTab(tab.id)}>
             {tab.label}
           </button>
         ))}
