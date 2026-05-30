@@ -34,7 +34,8 @@ function App() {
         <ActiveComponent />
       </main>
       <footer className="footer">
-        <p>Seaborn &copy; {new Date().getFullYear()}<span className="footer-rev"> rev {import.meta.env.VITE_GIT_COMMIT || 'dev'}</span></p>
+        <p>Seaborn <span className="footer-rev">v1.0.0</span></p>
+        <p className="footer-copy">Copyrights &copy; 2026 Veera Kumar, All rights reserved. | Made with &hearts; and &#9749; by Veera Kumar</p>
       </footer>
     </div>
   )
