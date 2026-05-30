@@ -342,6 +342,7 @@ body {
 }
 
 .footer-rev { opacity: 0.5; font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 0.6rem; }
+.footer .footer-copy { margin-top: 0.5rem; font-size: 0.65rem; opacity: 0.5; }
 
 .presets {
   display: flex;
